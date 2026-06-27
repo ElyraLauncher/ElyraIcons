@@ -1,0 +1,32 @@
+name: ElyraIcons Validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  repository-sanity:
+    name: Repository sanity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate required files
+        run: |
+          test -f README.md
+          test -f AGENTS.md
+          test -f Android.bp
+          test -f app/src/main/AndroidManifest.xml
+          test -f app/src/main/res/values/strings.xml
+          test -f app/src/main/res/xml/appfilter.xml
+          test -f docs/ICON_GUIDELINES.md
+          test -f docs/MAPPING_PLAN.md
+
+      - name: Show repository layout
+        run: |
+          find . -maxdepth 4 -type f | sort | head -200

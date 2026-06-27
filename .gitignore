@@ -1,0 +1,12 @@
+.gradle/
+build/
+out/
+*.apk
+*.apks
+*.aab
+local.properties
+.DS_Store
+.idea/
+*.iml
+setup_elyra_icons.sh
+setup_elyra_icons.py
